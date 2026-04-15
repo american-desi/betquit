@@ -1,0 +1,153 @@
+/*
+ * ENTROPY — global styling.
+ *
+ * The UI is intentionally near-invisible. The world is the interface.
+ * We only style: the root canvas container, the subtle HUD layer, and
+ * the reflection / session-end modals.
+ */
+
+:root {
+  --bg: #0b0d0a;
+  --fg: rgba(230, 222, 204, 0.78);
+  --fg-dim: rgba(230, 222, 204, 0.40);
+  --accent: rgba(180, 212, 170, 0.85);
+  --font-stack: ui-serif, Georgia, "Iowan Old Style", Palatino, serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-stack);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+canvas.entropy-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* HUD: bottom-left, thin, whispered. */
+.hud {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  pointer-events: none;
+  user-select: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-dim);
+  mix-blend-mode: difference;
+}
+
+.hud .label {
+  opacity: 0.6;
+  margin-right: 6px;
+}
+
+.hud .value {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reflection modal: a thin horizontal line of text, dismissible. */
+.reflection {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  max-width: min(560px, 80vw);
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--fg);
+  padding: 16px 20px;
+  background: rgba(11, 13, 10, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(230, 222, 204, 0.08);
+  border-radius: 2px;
+  animation: fadein 1.6s ease-out;
+  cursor: pointer;
+}
+
+.reflection::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+  margin: 0 auto 12px;
+  opacity: 0.5;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* The world-death screen — haunting, not punitive. */
+.world-death {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: radial-gradient(circle, rgba(11, 13, 10, 0.92), rgba(11, 13, 10, 0.98));
+  color: var(--fg);
+  text-align: center;
+  padding: 24px;
+  animation: fadein 3s ease-out;
+}
+
+.world-death h1 {
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  margin: 0 0 12px;
+}
+
+.world-death p {
+  max-width: 36ch;
+  margin: 0 auto 24px;
+  opacity: 0.7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.world-death button {
+  background: transparent;
+  border: 1px solid var(--fg-dim);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.world-death button:hover {
+  border-color: var(--accent);
+}
